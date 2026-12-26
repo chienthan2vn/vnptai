@@ -1,20 +1,18 @@
-# 02 — Làm rõ Claims, Ý tưởng, Personas, Luồng 5 Bước & Đặc tả Tính năng (`BìnhDân-Gov`)
+# 02 — Làm rõ Claims, Ý tưởng, Personas Đa Dạng, Luồng 5 Trụ Cột & Đặc tả Tính năng (`BìnhDân-Gov`)
 
-> **Mục tiêu tài liệu:** Làm sắc nét **Claim**, chứng minh tư duy **“bát phở nóng, không bán thịt sống”** (BGK UX Nguyễn Huy Hoàng) và đặc tả đầy đủ 7 nhóm tính năng + 3 kịch bản demo cho Proposal Vòng 1 & MVP Vòng 2.
+> **Mục tiêu tài liệu:** Hiện thực hóa trọn vẹn **5 trụ cột** (*Đọc mong muốn → Tìm đúng mẫu → Hướng dẫn điền không hàn lâm → Truy xuất khắc phục khi bị reject đa định dạng → Hỗ trợ Voice xuyên suốt*) cho **đa dạng người dân** qua 8 tính năng (`F0`–`F7`) & 4 kịch bản demo.
 
 ---
 
 ## 1. Năm Core Claims & Cơ chế chứng minh (Claim → Proof)
 
-> Mỗi Claim trong Proposal cần trả lời dứt khoát 2 câu hỏi của Giám khảo: **“Nói điều này có căn cứ không?”** và **“Làm bằng cách nào mà không bị ảo giác AI?”**
-
-| Mã | Claim (Phát biểu rõ ràng, đo được) | Vì sao quan trọng với BGK? | Cách `BìnhDân-Gov` chứng minh / thực thi |
+| Mã | Claim (Phát biểu rõ ràng, đo được) | Vì sao ăn điểm BGK? | Cách `BìnhDân-Gov` chứng minh / thực thi |
 | :-: | :--- | :--- | :--- |
-| **C1** | **Tấn công đúng “điểm đau sau nộp” chưa ai giải tại Việt Nam:** Thay vì làm thêm 1 chatbot tra cứu TTHC trước nộp, chúng tôi giải quyết *vòng lặp sửa lỗi sau khi bị trả / yêu cầu bổ sung hồ sơ*. | Tránh hoàn toàn “Vùng Đỏ” của VNeID/SmartBot/iHanoi; tăng mạnh điểm Đổi mới sáng tạo (15đ). | Toàn bộ luồng bắt đầu từ **Tờ thông báo trả hồ sơ / yêu cầu bổ sung** (ảnh chụp hoặc PDF tải từ DVCQG), không phải ô chat hỏi câu chung chung. |
-| **C2** | **Xóa rào cản kỹ năng số & thị lực bằng trải nghiệm Voice-First bình dân:** Biến 1 tờ thông báo đầy thuật ngữ thành **3 việc cần làm siêu ngắn** đọc to bằng giọng Việt 3 miền chậm rãi + nút bấm lớn tự thích ứng. | Ăn trọn điểm Tác động xã hội (15đ) & Đối tượng mục tiêu (5đ) gắn với 14,2–16,5 triệu người ≥60 tuổi. | `SmartReader` → `SmartBot` (Plain Language) → `SmartVoice TTS` (Bắc/Trung/Nam, tốc độ vừa) + `SmartUX` (chế độ chữ lớn, tương phản cao). |
-| **C3** | **Không ảo giác pháp lý & có lá chắn bảo vệ người yếu thế:** 100% ý giải thích gắn trích dẫn câu gốc trong thông báo; hạn chót & quyền miễn giấy tờ chạy bằng **code tất định**; cảnh báo thông báo giả mạo trước khi hướng dẫn nộp. | Khắc phục nỗi lo lớn nhất của GovTech (AI bịa luật / xúi sai); ăn trọn điểm Phương pháp AI (25đ) & Rủi ro (10đ). | Grounded Citation Span + Python Rules Engine (tính deadline, kiểm tra TT 60/2026) + Anti-Scam Classifier + nhãn *“AI hỗ trợ, không thay thế quyết định cơ quan nhà nước”*. |
-| **C4** | **Đầu ra “bát phở nóng ăn ngay” để giảm trả hồ sơ lần 2:** Không dừng ở lời khuyên chung, tự động sinh **Gói hồ sơ bổ sung hoàn chỉnh** (`.docx`/`.pdf` chuẩn NĐ 30/2020) từ lời nói + CCCD eKYC, đồng thời kiểm định ảnh giấy tờ bổ sung trước khi tải lại. | Khớp trực tiếp triết lý BGK UX Nguyễn Huy Hoàng (*đầu ra dùng ngay*) & mô hình *mRelief* đã chứng minh giảm lỗi từ chối. | `SmartVoice STT` (Push-to-Talk) + `VNPT eKYC` (tự điền nhân thân) + `Read-Back` xác nhận + `SmartReader Pre-Check` (mờ/mất góc/đủ loại) + nén PDF tự động. |
-| **C5** | **Tối đa hóa hợp lý hệ sinh thái VNPT AI (không nhồi nhét):** Kết nối hữu cơ **5 công nghệ lõi VNPT AI** (đúng giới hạn thật BTC xác nhận) thành 1 sản phẩm có thể chạy trên điện thoại cá nhân, Tổ công nghệ số cộng đồng và Ki-ốt Một cửa VNPT. | Đúng tiêu chí 4 (25đ): *chọn công nghệ có cơ sở, phối hợp hợp lý, đo lường được hiệu quả*. | Kiến trúc mô-đun rõ vai trò từng API (xem [03-kien-truc-vnpt-ai-va-mvp.md](file:///home/merlin/project/vnptai/temp/plan/03-kien-truc-vnpt-ai-va-mvp.md)), sẵn sàng tích hợp thêm `vnSocial` & `GenAI ROBOT` sau MVP. |
+| **C1** | **Khép kín 5 trụ cột thực thi (không lặp chatbot tra cứu chữ):** Kết nối liền mạch *Đọc mong muốn đời thường → Tìm đúng mẫu biểu & sàng lọc giấy → Hướng dẫn điền từng ô không hàn lâm → Truy xuất khắc phục khi bị reject đa định dạng (ảnh/text/PDF) → Voice 3 miền*. | Thoát hoàn toàn “Vùng Đỏ” VNeID/SmartBot/iHanoi; chứng minh **khác biệt ~83%** (Mục 3.1–3.2). | Màn hình chính tối giản **2 lối vào rõ rệt**: `LÀM HỒ SƠ MỚI` (chế độ *Intake → Form Copilot*) và `SỬA HỒ SƠ BỊ TRẢ` (chế độ *Reject Multi-Format → 3-Way Delta*). |
+| **C2** | **Thiết kế Phổ quát cho Đa dạng Người dân (`Universal Design`):** Phục vụ đồng thời người trẻ/chủ hộ kinh doanh bận rộn lẫn **14,2–16,5 triệu người cao tuổi & giọng địa phương** trên cùng 1 nền tảng. | Mở rộng quy mô TAM–SAM–SOM mà vẫn giữ chiều sâu nhân văn (Tiêu chí 1.2 & 2.2). | **`SmartUX` 2 chế độ tự thích ứng:** *Fast Mode* (gõ nhanh, xem checklist gọn, điền form siêu tốc) và *Voice-First Mode* (chữ lớn ≥20px, nút to ≥56px, nghe đọc 3 miền & Read-Back). |
+| **C3** | **Truy xuất 3 chiều chống ảo giác & Lá chắn an toàn:** Khi bị reject, đối chiếu đồng thời **(1) thông báo reject + (2) kho luật/mẫu biểu gốc + (3) hồ sơ/giấy tờ trước đó** để chỉ đúng *Delta thiếu sót*; hạn chót & quyền miễn giấy (TT 60/2026) tính bằng code tất định; có **Anti-Scam Shield**. | Giải quyết nỗi sợ lớn nhất của GovTech (AI bịa luật / xúi sai); ăn trọn **Tiêu chí 4 (25đ) & 6 (10đ)**. | Citation Span bắt buộc + Python Rules Engine + Anti-Scam Classifier (chặn STK cá nhân/link lạ trước khi hướng dẫn nộp) + nhãn *“AI hỗ trợ, không thay cơ quan nhà nước”*. |
+| **C4** | **Đầu ra “bát phở nóng ăn ngay” — điền thẳng vào mẫu biểu:** Không bắt dân tự chép lại lời khuyên vào Word; AI **tự điền trực tiếp từng ô** từ giọng nói/text + CCCD `eKYC` vào file `.docx`/`.pdf` chuẩn NĐ 30/2020 & kiểm định ảnh giấy tờ trước khi nộp. | Khớp trực tiếp triết lý BGK UX Nguyễn Huy Hoàng (*“bán bát phở nóng, đừng bán thịt sống”*) & mô hình *mRelief*. | `SmartVoice STT` + `VNPT eKYC` + Form Field Filler (`python-docx` / `ReportLab`) + `SmartReader Pre-Check` (mờ/mất góc/đủ loại) + nén PDF. |
+| **C5** | **Tối đa hóa hợp lý hệ sinh thái VNPT AI (đúng giới hạn thật):** Phối hợp hữu cơ **5 công nghệ lõi VNPT AI** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`, `SmartUX`) + 2 hướng mở rộng (`vnSocial`, `GenAI ROBOT`). | Đúng Tiêu chí 4 (25đ): *chọn công nghệ có cơ sở, phối hợp hợp lý, đo được hiệu quả*. | Tuân thủ 100% giới hạn kỹ thuật BTC trên Telegram & Training Week (chi tiết ở [03-kien-truc-vnpt-ai-va-mvp.md](file:///home/merlin/project/vnptai/plan/03-kien-truc-vnpt-ai-va-mvp.md)). |
 
 ---
 
@@ -22,75 +20,92 @@
 
 | Câu hỏi bắt buộc trên Proposal | Câu trả lời sắc gọn của `BìnhDân-Gov` |
 | :--- | :--- |
-| **1. Khách hàng mục tiêu là ai?** | **Người cao tuổi (60–75 tuổi), nông dân, người giọng địa phương, ít kỹ năng số** đang gặp vướng mắc với hồ sơ DVC — cùng **Tổ công nghệ số cộng đồng / người thân** hỗ trợ họ. |
-| **2. Nỗi đau thực tế đang bỏ ngỏ là gì?** | Nhận thông báo trả hồ sơ đầy thuật ngữ mơ hồ (*“chưa đủ thành phần theo khoản…”, “lệch dữ liệu địa giới”*) → **không hiểu phải sửa gì, sợ bấm nhầm, sợ lừa đảo, dễ bị trả lại lần 2–3**, buộc phải đi xa xếp hàng tại Một cửa. |
-| **3. Họ đang gặp khó khăn ra sao?** | Mắt mờ khó đọc chữ nhỏ trên PDF; tay run khó gõ bàn phím dài; các chatbot hiện tại đòi hỏi gõ câu hỏi đúng từ khóa & trả lại đoạn luật dài dòng; không biết giấy nào **được miễn nộp theo TT 60/2026**. |
-| **4. “Bát phở nóng ăn ngay” ta trao cho họ là gì?** | Chỉ cần **chụp tờ thông báo → nghe 3 việc cần làm → nói lý do để máy tự viết đơn giải trình → chụp ảnh giấy bổ sung được máy duyệt độ rõ** → cầm ngay **1 bộ file PDF/DOCX hoàn chỉnh** để nộp lại hoặc gửi 1 chạm cho con cháu/Tổ công nghệ số nộp giúp. |
+| **1. Khách hàng mục tiêu là ai?** | **Mọi công dân giao dịch TTHC** — gồm (a) người trẻ/đi làm/chủ hộ kinh doanh nhỏ bận rộn, ngại đọc mẫu đơn hàn lâm; (b) **người cao tuổi, nông dân, người yếu thế, giọng địa phương**; (c) **Tổ công nghệ số cộng đồng / người thân** hỗ trợ. |
+| **2. Nỗi đau thực tế đang bỏ ngỏ là gì?** | Khi **làm mới**: nói được mong muốn nhưng không biết tên thủ tục/mẫu cần điền, không hiểu thuật ngữ trong từng ô tờ khai, không biết giấy ở nhà đủ chưa. Khi **bị reject**: thông báo (ảnh/text/PDF) viết mơ hồ → không biết chính xác ô nào sai/thiếu gì để sửa nộp lại. |
+| **3. Họ đang gặp khó khăn ra sao?** | Chatbot hiện tại chỉ trả về danh sách chữ luật khô khan; người trẻ mất thời gian dịch thuật ngữ & điền sai bị trả; người cao tuổi mắt mờ, tay run, gõ chậm, dễ sợ hãi trước thông báo lỗi hoặc lừa đảo. |
+| **4. “Bát phở nóng ăn ngay” ta trao cho họ là gì?** | Nói/gõ mong muốn *(hoặc dán text/chụp ảnh thông báo reject)* → **nhận đúng mẫu biểu + hướng dẫn điền từng ô bằng tiếng đời thường (có Voice 3 miền)** → **quét CCCD tự điền & kiểm tra ảnh giấy tờ** → tải ngay **bộ hồ sơ `.docx`/`.pdf` đã điền hoàn chỉnh sẵn sàng nộp**! |
 
 ---
 
-## 3. Ba Personas cụ thể
+## 3. Bốn Personas Đại diện Đa dạng Người dân
 
-1. **Bác Hùng (68 tuổi, ngoại thành / tỉnh, giọng địa phương) — Người dùng chính:**
-   - Có điện thoại Android cũ, dùng Zalo/nghe gọi là chính, mắt kém khi đọc văn bản hành chính trên màn hình.
-   - Bị trả hồ sơ sang tên đất hoặc trợ cấp người cao tuổi, đọc thông báo thấy hoang mang, ngại hỏi cán bộ nhiều lần vì sợ làm phiền.
-   - *Cần nhất:* Chữ to, ít nút, **nói được – nghe lại được**, chắc chắn không bị lừa tiền và không phải gõ lại thông tin CCCD.
-2. **Chị Lan (27 tuổi, Tổ công nghệ số cộng đồng / con gái sống xa nhà) — Người đồng hành:**
-   - Thường xuyên phải đọc giúp 10–15 bộ hồ sơ mỗi ngày tại xã hoặc hỗ trợ bố mẹ từ xa qua điện thoại.
-   - *Cần nhất:* Nhận được **bản tóm tắt 1 trang ngắn gọn** (trích từ `SmartVoice Summary` + `SmartBot`) kèm **gói file đã nén sạch lỗi** để kiểm duyệt nhanh và nộp giúp trong 2 phút.
-3. **Anh Minh (Cán bộ Bộ phận Một cửa cấp xã/phường) — Đơn vị hưởng lợi gián tiếp:**
-   - Quá tải sau sáp nhập vì phải giải thích lặp lại lý do trả hồ sơ và xử lý hồ sơ bổ sung sai định dạng/thiếu trang.
-   - *Cần nhất:* Người dân quay lại với hồ sơ **đúng loại, rõ nét, có đơn giải trình đúng thể thức** — giảm trực tiếp thời gian tiếp nhận lặp lại.
+1. **Minh (24 tuổi, nhân viên / chủ hộ kinh doanh mới) — Nhóm *Fast Mode*:**
+   - Rành smartphone, bận rộn, chỉ muốn nói/gõ 1 câu (*“Mình muốn mở tiệm cà phê nhỏ tại nhà”*), ghét đọc văn bản luật dài dòng & dễ điền sai ô *"ngành nghề chính/mã cấp 4"*.
+   - *Cần nhất:* Chọn đúng mẫu biểu ngay lập tức, giải nghĩa từng ô bằng ví dụ đời thường và xuất file điền sẵn trong 3 phút (hoặc dán nhanh text thông báo reject từ DVCQG để sửa đúng chỗ sai).
+2. **Bác Hùng (68 tuổi, ngoại thành, giọng địa phương) — Nhóm *Voice-First Mode*:**
+   - Mắt mờ, tay chậm, dùng nghe gọi/Zalo là chính, ngại gõ bàn phím dài, sợ bấm nhầm & sợ lừa đảo chuyển khoản.
+   - *Cần nhất:* Chữ to, ít nút, **nghe đọc 3 miền chậm rãi — nói để tự điền đơn — Read-Back xác nhận** và cảnh báo đỏ nếu thông báo có dấu hiệu giả mạo.
+3. **Chị Lan (27 tuổi, Tổ công nghệ số cộng đồng / con gái ở xa) — Người đồng hành:**
+   - Hỗ trợ 10–15 bộ hồ sơ/ngày tại xã hoặc làm hộ bố mẹ từ xa.
+   - *Cần nhất:* Nhận **phiếu tóm tắt 1 trang** (`SmartVoice Summary` + `SmartBot`) kèm gói PDF đã nén sạch lỗi để nộp hộ trong 2 phút.
+4. **Anh Tuấn (Cán bộ Bộ phận Một cửa cấp xã/phường) — Đơn vị hưởng lợi gián tiếp:**
+   - Quá tải vì giải thích lặp lại cùng 1 lỗi điền đơn & nhận hồ sơ bổ sung sai lặp lại sau sáp nhập.
+   - *Cần nhất:* Hồ sơ nộp vào **đúng mẫu, đủ thành phần, rõ nét, đúng thể thức NĐ 30/2020**.
 
 ---
 
-## 4. Luồng trải nghiệm End-to-End 5 Bước
+## 4. Luồng Trải nghiệm Thống nhất 5 Trụ cột (Mermaid Flowchart)
 
 ```mermaid
 flowchart TD
-    S1["Bước 1: Chụp/Tải Thông báo trả hồ sơ\n(Ảnh điện thoại hoặc PDF từ DVCQG)"]
-    A1["SmartReader OCR\n(Đọc chữ + vị trí dòng + độ tin cậy)"]
-    SCAM{"Bước 1b: Anti-Scam Shield\nPhát hiện dấu hiệu giả mạo?"}
-    WARN["BẬT CẢNH BÁO ĐỎ\nĐọc to cảnh báo bằng SmartVoice TTS\n(Dừng hướng dẫn chuyển khoản/link lạ)"]
-    S2["Bước 2: Giải mã Bình dân + Đèn giao thông\n• 3 việc cần làm (gắn trích dẫn câu gốc)\n• Tính hạn chót bằng Rules-as-Code\n• Check miễn nộp theo TT 60/2026"]
-    TTS2["SmartVoice TTS (3 miền)\nĐọc chậm rãi từng bước"]
-    S3["Bước 3: Soạn Đơn bằng Giọng nói (FSM)\n• Quét CCCD bằng VNPT eKYC (tự điền nhân thân)\n• Push-to-Talk batch (SmartVoice STT ≤ 250MB)\n• Hỏi từng câu ngắn gọn"]
-    S4["Bước 4: Read-Back & Pre-Check Ảnh\n• Đọc lại thông tin đã nghe (2 nút: ĐÚNG / NÓI LẠI)\n• Chụp ảnh giấy tờ bổ sung → SmartReader check mờ/mất góc"]
-    S5["Bước 5: Xuất Gói Hồ sơ Bổ sung\n• Đơn giải trình .docx/.pdf chuẩn NĐ 30/2020\n• PDF giấy tờ đã nén gọn (tránh timeout DVCQG)\n• Bản tóm tắt gửi con cháu / Tổ công nghệ số"]
+    IN["Đầu vào Đa phương thức\n(Text / Voice Push-to-Talk 3 miền / Ảnh / PDF)"]
+    UX["SmartUX Tự thích ứng 2 chế độ\n• Fast Mode (người trẻ / bận rộn)\n• Voice-First Mode (người cao tuổi / yếu thế)"]
 
-    S1 --> A1 --> SCAM
-    SCAM -->|Có dấu hiệu lừa đảo| WARN
-    SCAM -->|Hợp lệ / Nghi vấn nhẹ| S2
-    S2 --> TTS2 --> S3 --> S4 --> S5
+    BRANCH{"Chọn nhu cầu"}
+
+    subgraph NEW["Nhánh 1: LÀM HỒ SƠ MỚI (Trụ cột 1, 2, 3)"]
+        N1["F0: Đọc mong muốn đời thường\n(không cần biết tên TTHC)"]
+        N2["Tìm đúng tài liệu / mẫu biểu cần điền\n+ Check miễn nộp TT 60/2026\n+ Sàng lọc xấp giấy đang có (SmartReader)"]
+    end
+
+    subgraph REJ["Nhánh 2: BỊ REJECT / YÊU CẦU BỔ SUNG (Trụ cột 4)"]
+        R1["F1: Nhận thông báo đa định dạng\n(Ảnh chụp / Text copy / PDF)"]
+        SCAM{"F3: Anti-Scam Shield\nDấu hiệu giả mạo?"}
+        WARN["CẢNH BÁO ĐỎ + Đọc to SmartVoice TTS\n(Dừng hướng dẫn chuyển khoản/link lạ)"]
+        R2["Truy xuất 3 chiều (3-Way Delta)\nThông báo + Quy định/Mẫu + Hồ sơ trước\n→ Đèn giao thông hạn chót + Đúng chỗ thiếu/sai"]
+    end
+
+    GUIDE["F4: Hướng dẫn điền từng ô bằng ngôn ngữ bình dân\n(Không hàn lâm · Ví dụ đời thường · Voice 3 miền · CCCD eKYC)"]
+    CHECK["F5 & F6: Read-Back xác nhận + Privacy Card\n+ Pre-Check ảnh giấy tờ (mờ/mất góc/đủ loại)"]
+    OUT["F7: Xuất Gói Hồ sơ Sẵn sàng nộp\n• Biểu mẫu / Đơn giải trình .docx/.pdf chuẩn NĐ 30/2020\n• PDF giấy tờ đã nén gọn (tránh timeout DVCQG)\n• Bản tóm tắt 1 chạm gửi người thân / Tổ CN số"]
+
+    IN --> UX --> BRANCH
+    BRANCH -->|Đăng ký mới| N1 --> N2 --> GUIDE
+    BRANCH -->|Bị Reject| R1 --> SCAM
+    SCAM -->|Giả mạo| WARN
+    SCAM -->|Hợp lệ| R2 --> GUIDE
+    GUIDE --> CHECK --> OUT
 ```
 
 > **Điểm nhấn UX then chốt (theo BGK Nguyễn Huy Hoàng):**
-> - Mọi bước xử lý đều hiện **thanh tiến trình bình dân** (*“Cháu đang đọc tờ giấy… → Đang kiểm tra hạn nộp…”*) — tuyệt đối **không** để màn hình chat trống hay lỗi đỏ kỹ thuật kiểu `502`.
-> - **Con người luôn giữ quyền cuối cùng:** AI không bao giờ tự gửi hồ sơ; luôn có bước **Đọc-lại xác nhận** và nhãn *“Bản nháp do AI hỗ trợ — vui lòng kiểm tra lại trước khi ký nộp”*.
+> - Luôn hiện **thanh tiến trình bình dân** (*“Đang tìm đúng mẫu cho bạn… → Đang đối chiếu chỗ thiếu…”*) — không để khung chat trống hay báo lỗi đỏ `502`.
+> - **Con người luôn giữ quyền quyết định cuối cùng:** AI không tự nộp hồ sơ; luôn có nút xác nhận / **Read-Back** và nhãn *“Bản nháp do AI hỗ trợ — vui lòng kiểm tra trước khi ký nộp”*.
 
 ---
 
-## 5. Đặc tả Chi tiết 7 Nhóm Tính năng (`F1` – `F7`)
+## 5. Đặc tả Chi tiết 8 Nhóm Tính năng (`F0` – `F7`)
 
-| Mã | Tên tính năng | Mô tả cụ thể (Input → Xử lý → Output) | Vai trò chiến lược | API / Kỹ thuật dùng |
+| Mã | Tên tính năng (Map 5 trụ cột) | Mô tả cụ thể (Input → Xử lý → Output) | Vai trò chiến lược | API / Kỹ thuật dùng |
 | :-: | :--- | :--- | :--- | :--- |
-| **F1** | **Bộ Giải mã Thông báo & Đèn giao thông Hạn chót** *(Notice Decoder)* | **In:** Ảnh/PDF thông báo trả hồ sơ → **Xử lý:** OCR trích câu gốc + `SmartBot` dịch sang ngôn ngữ đời thường + code Python tính ngày còn lại → **Out:** Thẻ **3 việc cần làm** + nút *"Xem câu gốc trong giấy"* + nhãn **Đỏ** (≤3 ngày / khẩn) · **Vàng** (4–7 ngày) · **Xanh** (&gt;7 ngày). | **Lõi (Core)** — Không trùng bất kỳ app VN nào | `SmartReader`, `SmartBot`, Python Rules |
-| **F2** | **Kiểm tra Quyền Miễn Giấy tờ TT 60/2026 & Địa giới Sáp nhập** | **In:** Danh mục giấy bị yêu cầu bổ sung & địa chỉ cũ/mới → **Xử lý:** Đối chiếu bảng luật tái sử dụng dữ liệu (**TT 60/2026/TT-BKHCN**) & bảng ánh xạ xã/phường sau sáp nhập → **Out:** Gắn cờ *"Bác CÓ THỂ được miễn nộp giấy này nhờ dữ liệu VNeID"* + gợi ý đoạn giải trình trích đúng quy định. | **Khác biệt VN 2027** — Ăn điểm pháp lý & Đề 04 | `SmartBot` (RAG), Bảng Rules JSON tất định |
-| **F3** | **Lá chắn Chống Thông báo Giả mạo** *(Anti-Scam Shield)* | **In:** Text OCR từ thông báo → **Xử lý:** Quét kết hợp regex + LLM phát hiện dấu hiệu lừa đảo (số tài khoản cá nhân, hối chuyển "phí xác minh", link lạ không phải `.gov.vn`, thiếu quốc hiệu/số hiệu hợp lệ) → **Out:** Màn hình cảnh báo đỏ + giọng đọc cảnh báo chậm + số hotline chính thức để kiểm chứng. | **Bảo vệ yếu thế** — Học từ *UK Citizens Advice* | `SmartReader`, `SmartBot`, `SmartVoice TTS`, Regex Rules |
-| **F4** | **Điền Đơn Giải trình / Bổ sung bằng Giọng nói 3 miền (FSM)** | **In:** CCCD (qua `VNPT eKYC`) + file ghi âm ngắn từng lượt (Push-to-Talk, 15–30s) → **Xử lý:** Máy trạng thái **FSM** hỏi từng ý ngắn (*"Bác muốn trình bày lý do gì?"*, *"Bác đã có giấy gì thay thế?"*) → **Out:** Bản nháp nội dung điền vào các trường của **Đơn giải trình / Tờ khai bổ sung**. | **Lõi (Core)** — Học từ *India Jugalbandi* | `VNPT eKYC`, `SmartVoice STT` (batch), `SmartBot` (FSM) |
-| **F5** | **Vòng Đọc-lại (Read-Back), Privacy Card & Giao diện Người cao tuổi** | Trước khi quét CCCD/ghi âm: hiện **Privacy Card trực quan** (icon + đọc to *"Ảnh & giọng nói chỉ dùng để điền đơn lần này và tự xóa"*). Sau mỗi lượt nói: **`TTS` đọc lại từng thông tin quan trọng** + 2 nút lớn **`ĐÚNG RỒI`** / **`NÓI LẠI`**. Giao diện tự phóng to chữ, tương phản cao. | **An toàn & Chuẩn học thuật** — Học từ *ACM CHI/FAccT* | `SmartVoice TTS`, `SmartUX` SDK (hoặc Senior UI mode) |
-| **F6** | **Cổng Kiểm định Ảnh Giấy tờ Bổ sung** *(Pre-Resubmission Gate)* | **In:** Ảnh chụp từng giấy tờ cần nộp bổ sung → **Xử lý:** `SmartReader` kiểm tra độ rõ, mất góc/mờ nhòe (qua confidence score), kiểm tra khớp đúng loại giấy tờ đang thiếu & so khớp tên/CCCD → **Out:** Báo **Đạt (xanh)** hoặc chỉ rõ lỗi đời thường (*"Ảnh bị chói góc dưới, bác chụp lại chỗ đủ sáng nhé"*) + tự nén ảnh/PDF chuẩn dung lượng. | **Giảm trả hồ sơ lần 2** — Học từ *US mRelief* | `SmartReader`, Image quality check (`Pillow`) |
-| **F7** | **Xuất Gói Hồ sơ Bổ sung & Bàn giao 1 chạm (Caregiver Handoff)** | **In:** Các trường đã xác nhận + giấy tờ đã đạt kiểm định → **Out:** (1) File **Đơn giải trình/bổ sung `.docx`/`.pdf` đúng thể thức NĐ 30/2020** (có nhãn *"AI hỗ trợ soạn thảo"*), (2) Bộ PDF gộp gọn tránh lỗi timeout DVCQG, (3) **Phiếu tóm tắt 1 trang** gửi Zalo/email cho con cháu hoặc Tổ công nghệ số cộng đồng nộp giúp. | **Đầu ra "ăn ngay"** — Học từ *KlarText* & *JustFix* | `SmartVoice` Summary, `python-docx` / `reportlab` |
+| **F0** | **Đọc mong muốn → Tìm đúng mẫu biểu & Sàng lọc xấp giấy** *(Trụ cột 1 & 2)* | **In:** Câu nói/gõ đời thường (*không cần tên TTHC*) + (tùy chọn) ảnh chụp xấp giấy đang có → **Xử lý:** `SmartBot` FSM hỏi 2–3 câu ngắn để phân loại thủ tục + `SmartReader` sàng lọc từng tờ ảnh → **Out:** **Đúng file mẫu biểu cần điền** + checklist 3 bước dễ hiểu (*tờ đã có · tờ thiếu · tờ sai địa giới · tờ miễn theo TT 60/2026*). | **Lõi (Core — Làm mới)** — Vượt xa chatbot trả danh sách luật | `SmartBot` (RAG/FSM), `SmartVoice`, `SmartReader` |
+| **F1** | **Giải mã Thông báo Reject Đa định dạng & Truy xuất 3 chiều (`Delta`)** *(Trụ cột 4)* | **In:** **Ảnh chụp, text copy (DVCQG/Zalo/SMS), hoặc PDF** thông báo reject (+ hồ sơ/bản nháp trước đó nếu có) → **Xử lý:** `SmartReader` (nếu ảnh/PDF) + **truy xuất 3 chiều** *(thông báo reject ↔ quy định/mẫu biểu ↔ hồ sơ đã nộp)* + Python tính ngày còn lại → **Out:** Danh sách chính xác **ô sai / giấy thiếu / trích dẫn câu gốc** + **Đèn giao thông hạn chót** (Đỏ ≤3 ngày / Vàng 4–7 / Xanh &gt;7). | **Lõi (Core — Gỡ Reject)** — Độc bản tại VN | `SmartReader`, `SmartBot` (RAG), Python Rules |
+| **F2** | **Kiểm tra Quyền Miễn Giấy tờ TT 60/2026 & Địa giới Sáp nhập** *(Trụ cột 2 & 4)* | **In:** Giấy tờ bị yêu cầu nộp (khi làm mới hoặc bị reject) + địa chỉ cũ/mới → **Xử lý:** Đối chiếu bảng luật **TT 60/2026/TT-BKHCN** & bảng sáp nhập xã/phường → **Out:** Gắn cờ *“Có thể được miễn nộp nhờ dữ liệu VNeID”* + đoạn giải trình trích đúng căn cứ. | **Khác biệt VN 2027** — Ăn điểm pháp lý & Đề 04 | `SmartBot` (RAG), Rules JSON tất định |
+| **F3** | **Lá chắn Chống Thông báo Giả mạo** *(Anti-Scam Shield)* | **In:** Text/ảnh/PDF thông báo reject → **Xử lý:** Regex + LLM quét dấu hiệu lừa đảo (STK cá nhân, hối chuyển *“phí xác minh”*, link lạ không phải `.gov.vn`, thiếu quốc hiệu/số hiệu) → **Out:** Cảnh báo đỏ + giọng đọc cảnh báo chậm + số hotline xác minh. | **Bảo vệ người dân** — Học từ *UK Citizens Advice* | `SmartReader`, `SmartBot`, `SmartVoice TTS`, Regex |
+| **F4** | **Hướng dẫn Điền từng ô Không Hàn lâm (`Plain-Language Form Copilot`)** *(Trụ cột 3 & 5)* | **In:** Từng ô của mẫu biểu tìm được (hoặc đúng các ô sai từ **F1**) + dữ liệu gõ/nói 3 miền + CCCD `eKYC` → **Xử lý:** Dịch từng thuật ngữ khó trên mẫu đơn thành **câu hỏi đời thường + ví dụ ngắn** (*VD: thay “mã ngành cấp 4” bằng “bạn định bán đồ ăn hay tạp hóa?”*); tự ánh xạ câu trả lời vào đúng trường mẫu → **Out:** Form đã điền hoàn chỉnh từng ô (không cần gõ tay thông tin CCCD). | **Lõi Đột phá (Core)** — Không bên nào tại VN có | `SmartBot` (FSM), `SmartVoice STT/TTS`, `VNPT eKYC` |
+| **F5** | **`SmartUX` 2 chế độ Tự thích ứng + `Read-Back` + Privacy Card** *(Trụ cột 5)* | **`Fast Mode`** (người trẻ: gọn, gõ/chọn nhanh, bảng tiến độ 1 màn) vs **`Voice-First Mode`** (người cao tuổi: chữ ≥20px, nút ≥56px, nghe đọc chậm). Trước khi chụp CCCD/thu âm: hiện **Privacy Card** trực quan. Sau mỗi lượt Voice: **`TTS` đọc-lại xác nhận** + 2 nút **`ĐÚNG RỒI / NÓI LẠI`**. | **Thiết kế Phổ quát** — Chuẩn *ACM CHI/FAccT* | `SmartUX` SDK (hoặc CSS 2 chế độ), `SmartVoice TTS` |
+| **F6** | **Cổng Kiểm định Ảnh Giấy tờ Trước khi Nộp** *(Pre-Submission Gate)* | **In:** Ảnh chụp từng giấy tờ đính kèm / bổ sung → **Xử lý:** `SmartReader` kiểm tra mờ/chói/mất góc (confidence score), đúng loại giấy & khớp tên/CCCD → **Out:** Báo **Đạt (xanh)** hoặc nhắc lỗi đời thường + tự nén ảnh/PDF chuẩn dung lượng tránh timeout DVCQG. | **Giảm reject lần 2** — Học từ *US mRelief* | `SmartReader`, `Pillow` |
+| **F7** | **Xuất Gói Hồ sơ Hoàn chỉnh & Bàn giao 1 chạm** *(Ready Pack)* | **In:** Các trường đã điền & xác nhận + giấy tờ đạt kiểm định → **Out:** (1) **Biểu mẫu chính thức đã điền** hoặc **Đơn giải trình/bổ sung `.docx`/`.pdf` chuẩn NĐ 30/2020** (có nhãn *“AI hỗ trợ soạn thảo”*), (2) Bộ PDF gộp gọn tránh timeout, (3) **Phiếu tóm tắt 1 trang** gửi Zalo/email cho người thân hoặc Tổ CN số. | **Đầu ra “bát phở nóng”** — Học từ *KlarText* & *JustFix* | `SmartVoice Summary`, `python-docx`, `ReportLab` |
 
 ---
 
-## 6. Ba Kịch bản Demo Thực tế (Đề xuất cho Proposal & MVP Vòng 2)
+## 6. Bốn Kịch bản Demo Đa dạng Đối tượng (Proposal & MVP Vòng 2)
 
-| Kịch bản | Tình huống người dân (đời thực Việt Nam 2026–2027) | Luồng `BìnhDân-Gov` xử lý & Giá trị tạo ra |
+| Kịch bản | Persona & Tình huống thực tế | Luồng `BìnhDân-Gov` xử lý & Giá trị tạo ra |
 | :--- | :--- | :--- |
-| **Kịch bản 1 (Trọng tâm Đề 04 — Đất đai sau sáp nhập)** | Bác Hùng (68 tuổi) nộp hồ sơ sang tên/cấp đổi sổ đỏ, nhận thông báo trả hồ sơ vì *“địa chỉ trên tờ khai không khớp hồ sơ gốc và thiếu bản giải trình biến động tên đơn vị hành chính”* — hạn nộp bổ sung 5 ngày. | Giải mã **Đèn Vàng (còn 5 ngày)** → 3 việc đời thường → bác nhấn mic nói lý do (*"Xã tôi mới sáp nhập năm ngoái"*) + quét CCCD `eKYC` → Read-Back đọc lại → xuất ngay **Đơn giải trình đổi tên xã sau sáp nhập chuẩn NĐ 30/2020** + kiểm tra ảnh sổ đỏ rõ nét. |
-| **Kịch bản 2 (Đánh trúng pháp lý mới — TT 60/2026)** | Cô Mai (64 tuổi, giọng miền Trung) làm thủ tục hưởng trợ cấp xã hội người cao tuổi, nhận phiếu yêu cầu *“bổ sung giấy xác nhận thông tin cư trú bản giấy”*. | `SmartReader` đọc phiếu → **F2 phát hiện** giấy xác nhận cư trú thuộc diện **được miễn/tái sử dụng dữ liệu theo Thông tư 60/2026/TT-BKHCN** (nếu đã có VNeID) → đọc to hướng dẫn cho cô + soạn sẵn **Đơn đề nghị cơ quan tra cứu dữ liệu thay cho bản giấy**. |
-| **Kịch bản 3 (Điểm nhấn cảm xúc — Chống lừa đảo)** | Ông Tư (72 tuổi) nhận tin nhắn/ảnh chụp thông báo giả mạo có logo cơ quan nhà nước ghi *“hồ sơ treo, chuyển 150.000đ phí xác minh vào STK cá nhân Nguyễn Văn A trong 2 giờ qua link…”*. | **F3 Anti-Scam Shield** bật **cảnh báo đỏ toàn màn hình** + đọc to giọng chậm: *“Chú ý! Đây có dấu hiệu giả mạo vì cơ quan nhà nước không thu phí vào tài khoản cá nhân. Bác tuyệt đối không chuyển tiền!”* + hiện hướng dẫn gọi tổng đài/đến Một cửa xác minh. |
+| **Kịch bản 0 (Làm mới · *Fast Mode* · Người trẻ/Chủ hộ KD)** | **Minh (24 tuổi)** gõ/nói nhanh: *“Mình muốn mở quán cà phê nhỏ ở nhà, không biết điền mẫu nào và ghi ngành nghề sao cho đúng”*. | **`F0`** tìm đúng *Giấy đề nghị ĐK hộ kinh doanh* → **`F4`** chuyển các ô hàn lâm (*“mã ngành VSIC”, “địa điểm kinh doanh hợp pháp”*) thành câu hỏi đời thường kèm ví dụ → quét CCCD `eKYC` tự điền → **`F7`** xuất ngay file `.docx`/`.pdf` hoàn chỉnh. |
+| **Kịch bản 1 (Gỡ Reject ảnh chụp · *Voice-First* · Người cao tuổi)** | **Bác Hùng (68 tuổi, giọng địa phương)** chụp ảnh tờ thông báo trả hồ sơ sang tên sổ đỏ vì *“lệch địa chỉ xã cũ sau sáp nhập & thiếu bản giải trình”* (hạn 5 ngày). | **`F1`** đọc ảnh & truy xuất 3 chiều (**Đèn Vàng — còn 5 ngày**) → đọc to 3 việc bằng `SmartVoice TTS` → bác nhấn mic nói lý do + `eKYC` → **`F5` Read-Back** → xuất **Đơn giải trình chuẩn NĐ 30/2020** + **`F6`** kiểm ảnh sổ đỏ rõ nét. |
+| **Kịch bản 2 (Gỡ Reject text copy · Đa kênh · Mọi công dân)** | **Chị Hoa (38 tuổi)** copy 1 đoạn text từ Cổng DVCQG: *“Yêu cầu bổ sung giấy xác nhận thông tin cư trú bản giấy trước ngày…”*. | **`F1`** nhận trực tiếp **text** (không cần ảnh!) → **`F2`** phát hiện giấy cư trú thuộc diện **được miễn/tái sử dụng dữ liệu theo TT 60/2026/TT-BKHCN** → soạn sẵn **Đơn đề nghị cơ quan tra cứu dữ liệu thay thế bản giấy**. |
+| **Kịch bản 3 (Anti-Scam · Bảo vệ yếu thế)** | **Ông Tư (72 tuổi)** tải ảnh chụp thông báo giả mạo yêu cầu *“chuyển 150.000đ phí xác minh hồ sơ treo vào STK cá nhân trong 2 giờ”*. | **`F3` Anti-Scam Shield** bật **cảnh báo đỏ** + đọc chậm giọng rõ: *“Cảnh báo! Cơ quan nhà nước không thu phí vào tài khoản cá nhân — bác tuyệt đối không chuyển tiền!”* + hiện kênh xác minh chính thức. |
 
 ---
 
@@ -98,7 +113,7 @@ flowchart TD
 
 | Chỉ số | Hiện trạng (ước tính/giả định) | Mục tiêu với `BìnhDân-Gov` | Ghi chú giả định minh bạch |
 | :--- | :--- | :--- | :--- |
-| Thời gian hiểu thông báo trả hồ sơ & biết cần làm gì | 30–60 phút tự mò hoặc nửa buổi đi hỏi trực tiếp | **< 2 phút** (nghe & đọc 3 việc chính) | Tính trên thông báo 1–2 trang. |
-| Thời gian soạn Đơn giải trình / bổ sung | 1–2 giờ viết tay / nhờ dịch vụ ngoài | **~3–5 phút** (nói + quét CCCD + đọc-lại) | Giảm mạnh rào cản mắt mờ, gõ chậm. |
-| Tỷ lệ ảnh giấy tờ bổ sung bị lỗi mờ/mất góc/sai định dạng | Phổ biến trên phản ánh PAKN DVCQG | **Giảm ≥ 50%** lỗi nộp lại lần 2 | Nhờ cổng **F6 Pre-Check** trước khi xuất gói PDF. |
-| Khả năng hiểu đúng của người cao tuổi (thử nghiệm nhỏ) | Chưa có công cụ giọng nói chuyên biệt | **≥ 85%** người thử nghiệm nhắc lại đúng việc cần làm | Đo bằng bài test nhanh trên 10–15 người cao tuổi/người thân ở Vòng 2. |
+| Thời gian tìm đúng mẫu biểu & hiểu rõ cách điền / sửa reject | 30–60 phút tự tra luật & mẫu trắng | **< 2 phút** (đọc/nghe gọn 3 việc + đúng file mẫu) | Tính trên thủ tục phổ biến & thông báo 1–2 trang. |
+| Thời gian điền Tờ khai mới / Đơn giải trình bổ sung | 1–2 giờ đọc thuật ngữ & viết tay/gõ | **~3–5 phút** (nói/chọn + CCCD `eKYC` + Read-Back) | Cắt bỏ hoàn toàn gõ lặp lại thông tin nhân thân. |
+| Tỷ lệ lỗi nộp lại (thiếu ô, sai định dạng, ảnh mờ/quá dung lượng) | Phổ biến trên phản ánh PAKN DVCQG | **Giảm ≥ 50%** lỗi nộp lại lần 2 | Nhờ **F1 Delta Retrieval** + **F6 Pre-Check ảnh**. |
+| Tỷ lệ hiểu đúng nội dung hướng dẫn bình dân (đa lứa tuổi) | Khó đo trên văn bản hành chính gốc | **≥ 85%** nhắc lại đúng việc cần làm ngay lần đầu | Kiểm thử trên 10–15 người thử nghiệm (cả trẻ lẫn cao tuổi). |

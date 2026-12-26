@@ -1,24 +1,26 @@
 # `BìnhDân-Gov` — Hồ sơ Quy hoạch Ý tưởng, Nghiên cứu & Kiến trúc (Idea 5 · Đề 04)
 
 > **Tài liệu nội bộ để rà soát trước khi viết Proposal song ngữ Việt–Anh (Track 1 – The Dreamer, VNPT AI Hackathon 2026).**
-> **Cập nhật:** 26/12/2026 · **Đề bài:** `04` — Cơ quan nhà nước (tăng năng suất xử lý hồ sơ, minh bạch, cải thiện sự hài lòng người dân).
+> **Cập nhật:** 26/12/2026 (Bản cải biên 5 trụ cột cho **đa dạng người dân**) · **Đề bài:** `04` — Cơ quan nhà nước (tăng năng suất xử lý hồ sơ, minh bạch, cải thiện sự hài lòng người dân).
 
 ---
 
 ## 1. Elevator Pitch (Tóm tắt 1 đoạn)
 
-**`BìnhDân-Gov`** là trợ lý giọng nói tiếng Việt 3 miền & ngôn ngữ bình dân đầu tiên tại Việt Nam tập trung trọn vẹn vào **khoảnh khắc bức xúc nhất của người dân: khi hồ sơ bị trả lại hoặc yêu cầu bổ sung**. Thay vì lặp lại các chatbot hỏi đáp thủ tục trước khi nộp (đã có trên VNeID, iHanoi, VNPT SmartBot), `BìnhDân-Gov` giúp **14,2–16,5 triệu người cao tuổi** và nhóm yếu thế thực hiện một vòng khép kín 5 bước: **chụp thông báo trả hồ sơ → cảnh báo giả mạo → "dịch" thuật ngữ hành chính thành 3 việc dễ hiểu & đọc to → nói bằng giọng địa phương để tự soạn đơn giải trình/bổ sung (có xác nhận đọc-lại) → kiểm tra ảnh giấy tờ trước khi nộp lại**, khai thác đồng bộ **5 công nghệ lõi trong hệ sinh thái VNPT AI** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`, `SmartUX`).
+> **Tagline:** *“Nói mong muốn — Tìm đúng mẫu — Điền dễ hiểu — Gỡ sạch thiếu sót khi bị trả hồ sơ”.*
+
+**`BìnhDân-Gov`** là **Trợ lý Hành chính Bình dân Đa phương thức (Text + Voice 3 miền)** dành cho **mọi công dân** — từ người trẻ, nhân viên văn phòng, chủ hộ kinh doanh nhỏ bận rộn đến **14,2–16,5 triệu người cao tuổi & nhóm yếu thế** — thông qua **2 chế độ giao diện tự thích ứng (`SmartUX`: *Chế độ Nhanh* & *Chế độ Bình Dân / Voice-First*)**. Khác với chatbot tra cứu thủ tục chỉ trả về đoạn luật khô khan (đã có trên VNeID, iHanoi, VNPT SmartBot), `BìnhDân-Gov` khép kín **5 trụ cột thực chiến**: **(1) Đọc mong muốn đời thường** → **(2) Tìm đúng tài liệu/mẫu biểu cần điền & kiểm tra miễn nộp theo TT 60/2026** → **(3) Hướng dẫn điền từng ô bằng ngôn ngữ không hàn lâm + tự điền CCCD `eKYC`** → **(4) Khi bị reject (nộp ảnh chụp, text copy, hoặc PDF), truy xuất 3 chiều chỉ rõ thiếu sót & giúp sửa để nộp lại** → **(5) Hỗ trợ Voice tiếng Việt 3 miền xuyên suốt**. Khai thác đồng bộ **5 công nghệ lõi VNPT AI** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`, `SmartUX`).
 
 ---
 
-## 2. Bản đồ bộ tài liệu trong `temp/plan/`
+## 2. Bản đồ bộ tài liệu trong `plan/`
 
 | Tệp | Vai trò | Khi nào nên đọc |
 | :--- | :--- | :--- |
-| [00-README-tong-quan.md](file:///home/merlin/project/vnptai/temp/plan/00-README-tong-quan.md) | Trang chủ điều hướng, Elevator Pitch, 5 Core Claims, Map Rubric 100đ & Quyết định cần chốt | Đọc đầu tiên (3 phút) |
-| [01-nghien-cuu-va-chong-trung-lap.md](file:///home/merlin/project/vnptai/temp/plan/01-nghien-cuu-va-chong-trung-lap.md) | Kiểm toán 6 hệ thống "Vùng Đỏ" Việt Nam 2024–2026, nghiên cứu 6 mô hình quốc tế (Đức, Ấn Độ, Mỹ, Anh, ACM CHI/FAccT), ma trận khác biệt ≥ 30%, số liệu xác thực & TAM-SAM-SOM | Khi kiểm tra chống trùng lặp & lấy dẫn chứng viết Mục 1.3, 2.2, 3.1, 3.2 |
-| [02-claim-y-tuong-va-tinh-nang.md](file:///home/merlin/project/vnptai/temp/plan/02-claim-y-tuong-va-tinh-nang.md) | Giải phẫu 5 Core Claims, trả lời 4 câu hỏi "Bát phở nóng" (BGK UX), 3 Personas, luồng 5 bước (Mermaid), đặc tả 7 nhóm tính năng (`F1`–`F7`) & 3 kịch bản demo | Khi chốt phạm vi sản phẩm & tính năng cốt lõi |
-| [03-kien-truc-vnpt-ai-va-mvp.md](file:///home/merlin/project/vnptai/temp/plan/03-kien-truc-vnpt-ai-va-mvp.md) | Chiến lược tối đa hóa 5+2 API VNPT AI, sơ đồ kiến trúc (Mermaid), ma trận tuân thủ mọi giới hạn kỹ thuật BTC, 6 KPI đánh giá AI, kế hoạch MVP 4 ngày (30/12–02/01) & tuân thủ NĐ 13/2023 | Khi rà tính khả thi kỹ thuật, kiến trúc, license OSS & rủi ro |
+| [00-README-tong-quan.md](file:///home/merlin/project/vnptai/plan/00-README-tong-quan.md) | Trang chủ điều hướng, Elevator Pitch, **5 Core Claims**, Map Rubric 100đ & Quyết định cần chốt | Đọc đầu tiên (3 phút) |
+| [01-nghien-cuu-va-chong-trung-lap.md](file:///home/merlin/project/vnptai/plan/01-nghien-cuu-va-chong-trung-lap.md) | Kiểm toán 6 hệ thống "Vùng Đỏ" Việt Nam 2024–2026, nghiên cứu 6 mô hình quốc tế, ma trận khác biệt ≥ 30% (12 năng lực) & TAM–SAM–SOM cho toàn dân | Khi kiểm tra chống trùng lặp & lấy dẫn chứng Mục 1.3, 2.2, 3.1, 3.2 |
+| [02-claim-y-tuong-va-tinh-nang.md](file:///home/merlin/project/vnptai/plan/02-claim-y-tuong-va-tinh-nang.md) | Giải phẫu 5 Core Claims, 4 câu hỏi "Bát phở nóng", **4 Personas đa dạng**, luồng 5 trụ cột (Mermaid), đặc tả **8 tính năng (`F0`–`F7`)** & 4 kịch bản demo đa đối tượng | Khi chốt phạm vi sản phẩm & tính năng cốt lõi |
+| [03-kien-truc-vnpt-ai-va-mvp.md](file:///home/merlin/project/vnptai/plan/03-kien-truc-vnpt-ai-va-mvp.md) | Kiến trúc tối đa hóa **5+2 API VNPT AI**, **Tech Stack 7 tầng (Docker-ready)**, ma trận tuân thủ giới hạn BTC, **8 KPI**, MVP 4 ngày & NĐ 13/2023 | Khi rà tính khả thi kỹ thuật, tech stack, license OSS & rủi ro |
 
 ---
 
@@ -26,11 +28,11 @@
 
 | Mã | Claim (Tuyên bố cốt lõi) | Bằng chứng / Cơ sở chính | Mục Rubric ăn điểm |
 | :-: | :--- | :--- | :--- |
-| **C1** | **Đúng khoảnh khắc đau nhất (Post-Rejection Gap):** Không làm lại chatbot hỏi đáp trước nộp; đánh thẳng vào vòng *giải mã & khắc phục sau khi bị trả hồ sơ*. | VNeID, SmartBot, Smart Kiosk, iHanoi đều dừng ở tra cứu/nộp mới hoặc đẩy thông báo trạng thái ngắn. Phản ánh DVCQG ghi nhận nhiều bức xúc vì lý do trả hồ sơ chung chung & thiếu chỗ nộp bổ sung. | **1.1, 1.3, 3.1, 3.2** (25đ) |
-| **C2** | **Hòa nhập số thực chất cho người cao tuổi & yếu thế:** Chuyển văn bản hành chính → 3 việc đời thường + giọng đọc 3 miền + giao diện nút bấm lớn tự thích ứng. | 14,2–16,5 triệu người ≥60 tuổi (dự báo 18 triệu năm 2030); học từ *India Bhashini / Samadhan Didi* & *CHI 2026* về rào cản thị lực/giọng nói/tâm lý sợ bấm nhầm. | **1.2, 2.1, 2.2, 2.3** (20đ) |
-| **C3** | **Đáng tin cậy pháp lý & an toàn trước lừa đảo:** Mọi giải thích đều trích dẫn câu gốc trong thông báo; hạn chót & miễn giấy tờ chạy bằng code tất định; có lá chắn chống thông báo giả & Human-in-the-Loop. | Chuẩn *AWS Automated Reasoning (arXiv:2511.09008)*, *ELGEPA (KI 2025)*, *UK Citizens Advice*; bám **Thông tư 60/2026/TT-BKHCN** & **Nghị định 13/2023/NĐ-CP**. | **4.2, 4.3, 6.2** (25đ) |
-| **C4** | **Đầu ra “bát phở nóng ăn ngay”, không phải lời khuyên suông:** Tự soạn sẵn **Gói hồ sơ bổ sung** (`.docx`/`.pdf` chuẩn thể thức NĐ 30/2020) từ lời nói + CCCD eKYC & kiểm tra ảnh giấy tờ trước khi nộp lại. | Tư duy BGK UX Nguyễn Huy Hoàng (*“bán bát phở nóng, đừng bán thịt sống”*) + mô hình *mRelief* (pre-check ảnh giảm trả lần 2) & *KlarText* (soạn văn bản phản hồi chuẩn). | **2.1, 3.2, 5.1, 5.3** (20đ) |
-| **C5** | **Khai thác sâu & khớp 100% giới hạn thật của hệ sinh thái VNPT AI:** Phối hợp hữu cơ 5 công nghệ lõi (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`, `SmartUX`), có lộ trình mở rộng sang `vnSocial` & `GenAI ROBOT`. | Tuân thủ 100% xác nhận kỹ thuật BTC trên Telegram (#1039, #1287, #1289) & 7 buổi Training Week (batch STT ≤ 250MB, cache TTS, JSON validate/retry, hash eKYC 5–7 ngày). | **4.1, 4.2, 5.2, 6.1** (30đ) |
+| **C1** | **Khép kín toàn vòng đời nộp hồ sơ (5 trụ cột — không lặp chatbot tra cứu):** Nối liền **Đọc mong muốn → Tìm đúng mẫu & sàng lọc giấy → Hướng dẫn điền từng ô không hàn lâm → Truy xuất khắc phục khi bị reject đa định dạng (ảnh/text/PDF)**. | VNeID, SmartBot, Smart Kiosk dừng ở trả text tra cứu hoặc nhắc trạng thái thụ động; chưa có sản phẩm nào làm *Field-by-Field Plain-Language Form Copilot* + *Multi-Format Rejection Delta Retrieval*. | **1.1, 1.3, 3.1, 3.2** (25đ) |
+| **C2** | **Thiết kế Phổ quát cho Đa dạng Người dân (`Universal Design`):** Một lõi AI phục vụ cả người trẻ/đi làm/hộ kinh doanh (gõ/chọn nhanh) lẫn **14,2–16,5 triệu người cao tuổi & người giọng địa phương** (Voice-First 3 miền, chữ lớn, Read-Back). | Tận dụng trực tiếp `SmartUX` (2 chế độ *Fast Mode* & *Voice-First Accessible Mode*) + nghiên cứu *India Bhashini / Samadhan Didi* & *CHI 2026*. | **1.2, 2.1, 2.2, 2.3** (20đ) |
+| **C3** | **Truy xuất 3 chiều chống ảo giác & Lá chắn an toàn:** Khi bị reject, hệ thống đối chiếu **3 nguồn** (*thông báo reject + kho quy định/biểu mẫu + hồ sơ/giấy tờ trước đó*) để chỉ đúng *Delta thiếu sót*; hạn chót & miễn giấy tờ (TT 60/2026) chạy bằng code tất định; có **Anti-Scam Shield**. | Chuẩn *AWS Automated Reasoning (arXiv:2511.09008)*, *ELGEPA (KI 2025)*, *UK Citizens Advice*; bám **Thông tư 60/2026/TT-BKHCN** & **Nghị định 13/2023/NĐ-CP**. | **4.2, 4.3, 6.2** (25đ) |
+| **C4** | **Đầu ra “bát phở nóng ăn ngay” — điền thẳng vào mẫu biểu:** Không chỉ giải thích “cần điền mục A”, mà **điền trực tiếp dữ liệu đã hướng dẫn/nói + CCCD eKYC vào file mẫu `.docx`/`.pdf` chuẩn**, xuất kèm gói bổ sung NĐ 30/2020 & kiểm định ảnh tránh reject lần 2. | Triết lý BGK UX Nguyễn Huy Hoàng (*“bán bát phở nóng, đừng bán thịt sống”*) + mô hình *mRelief* (pre-check ảnh) & *KlarText* (sinh văn bản phản hồi). | **2.1, 3.2, 5.1, 5.3** (20đ) |
+| **C5** | **Khai thác sâu & khớp 100% giới hạn thật của hệ sinh thái VNPT AI:** Phối hợp hữu cơ **5 công nghệ lõi** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`, `SmartUX`) + lộ trình mở rộng sang `vnSocial` & `GenAI ROBOT`. | Tuân thủ 100% xác nhận BTC trên Telegram (#1039, #1287, #1289) & 7 buổi Training Week (batch STT ≤ 250MB, cache TTS, JSON validate/retry, hash eKYC 5–7 ngày). | **4.1, 4.2, 5.2, 6.1** (30đ) |
 
 ---
 
@@ -38,20 +40,18 @@
 
 | Nhóm tiêu chí (Trọng số) | Cách `BìnhDân-Gov` ăn điểm tối đa | Tài liệu đối chiếu |
 | :--- | :--- | :--- |
-| **1. Tính phù hợp (20đ)** | Bám sát Đề 04; Persona 3 tầng (Người cao tuổi / Tổ công nghệ số cộng đồng / Cán bộ Một cửa); số liệu dân số già hóa & phản ánh PAKN DVCQG. | `01` §4, `02` §2–§3 |
-| **2. Giá trị đề xuất & Tiềm năng (15đ)** | Tác động nhân văn + giảm tải xếp hàng Một cửa + bảng ước tính TAM–SAM–SOM rõ giả định + chỉ số giảm số lần đi lại/trả hồ sơ lần 2. | `01` §4, `02` §1 |
-| **3. Tính đổi mới sáng tạo (15đ)** | Kiểm toán 6 hệ thống VN 2024–2026 + bảng so sánh quốc tế → chứng minh **khác biệt ≥ 60% tổ hợp tính năng cốt lõi** (vượt xa ngưỡng 30%). | `01` §1–§3 |
-| **4. Phương pháp AI (25đ — cao nhất)** | Kiến trúc lai *OCR + RAG + FSM + Deterministic Rules-as-Code + Push-to-Talk Voice + Read-Back*; xử lý rõ mọi giới hạn thật của API VNPT AI; 6 KPI đo lường. | `03` §1–§4 |
-| **5. Thiết kế & Kiến trúc (15đ)** | Luồng 5 bước, 7 nhóm tính năng (`F1`–`F7`), sơ đồ hệ thống Mermaid, phạm vi MVP 4 ngày cực gọn (demo 2 màn hình). | `02` §4–§5, `03` §2, §5 |
-| **6. Khả thi & Quản trị rủi ro (10đ)** | Dữ liệu giả lập/công khai hợp pháp, tuân thủ **Nghị định 13/2023/NĐ-CP** (Privacy Card, xóa hash/ảnh sau phiên), phòng chống ảo giác & lừa đảo giả mạo. | `03` §6 |
+| **1. Tính phù hợp (20đ)** | Bám sát Đề 04; **4 Personas đa dạng** (người trẻ/chủ hộ KD, người cao tuổi, Tổ CN số, cán bộ Một cửa); số liệu DVCQG PAKN & dân số già hóa. | `01` §4, `02` §2–§3 |
+| **2. Giá trị đề xuất & Tiềm năng (15đ)** | Tác động toàn dân + hòa nhập số; bảng ước tính **TAM–SAM–SOM mở rộng cho mọi công dân làm TTHC** (với người cao tuổi là phân khúc hưởng lợi sâu nhất). | `01` §4, `02` §1 |
+| **3. Tính đổi mới sáng tạo (15đ)** | Kiểm toán 6 hệ thống VN 2024–2026 + ma trận 12 năng lực → chứng minh **khác biệt 10/12 (≈ 83%) tổ hợp cốt lõi** (vượt xa ngưỡng 30%). | `01` §1–§3 |
+| **4. Phương pháp AI (25đ — cao nhất)** | Kiến trúc lai *Intake + 3-Way Retrieval Delta + Field-by-Field Plain-Language Form Filler + Rules-as-Code + Push-to-Talk Voice + Read-Back*; **8 KPI** đo lường rõ. | `03` §1–§4 |
+| **5. Thiết kế & Kiến trúc (15đ)** | Giao diện 2 chế độ `SmartUX` (*Fast* / *Voice-First*), luồng 5 trụ cột, 8 tính năng (`F0`–`F7`), sơ đồ Mermaid, MVP 4 ngày gọn (demo 2 màn hình). | `02` §4–§5, `03` §2, §5 |
+| **6. Khả thi & Quản trị rủi ro (10đ)** | Dữ liệu giả lập/công khai hợp pháp, tuân thủ **Nghị định 13/2023/NĐ-CP** (Privacy Card, zero-retention), chống ảo giác & chống lừa đảo giả mạo. | `03` §6 |
 
 ---
 
-## 5. Checklist 4 điểm cần bạn rà soát & chốt trước khi viết Proposal song ngữ
+## 5. Checklist 4 điểm cần bạn chốt trước khi xuất Proposal song ngữ
 
-Trước khi chuyển sang soạn bản Proposal chính thức (VI + EN) nộp trước **23:59 tối nay (26/12/2026)**, bạn vui lòng xác nhận nhanh 4 điểm sau:
-
-- [ ] **Quyết định 1 — Tên sản phẩm (tránh nhầm với `binhdanhocvuso.gov.vn`):** Giữ tên **`BìnhDân-Gov`** (ghi chú rõ *"lấy cảm hứng từ tinh thần Bình dân học vụ số, là công cụ AI thực chiến cho người cao tuổi & Tổ công nghệ số cộng đồng"*) hay đổi sang tên riêng như **`GầnDân AI`**, **`NgheDân-Gov`**, hoặc **`MộtCửa-DễHiểu`**?
-- [ ] **Quyết định 2 — Phạm vi API trong MVP 4 ngày Vòng 2:** Proposal Vòng 1 trình bày đủ **5 công nghệ lõi VNPT AI** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`, `SmartUX`) + **2 mở rộng** (`vnSocial`, `GenAI ROBOT`). Sang MVP 4 ngày Vòng 2 nên giữ **4 API REST chính** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`) và để `SmartUX` dạng *toggle giao diện chữ to* (nếu SDK cần thêm thời gian tích hợp)?
-- [ ] **Quyết định 3 — 3 Kịch bản demo trong Proposal & MVP:** Bạn có đồng ý dùng 3 kịch bản: *(1) Sổ đỏ/Đất đai lệch tên xã sau sáp nhập*, *(2) Trợ cấp người cao tuổi bị đòi giấy cư trú trái Thông tư 60/2026*, *(3) Thông báo giả mạo đòi chuyển khoản phí xác minh* — hay muốn thay 1 kịch bản sang lĩnh vực khác (ví dụ BHYT/Hộ tịch)?
-- [ ] **Quyết định 4 — Ngôn ngữ & định dạng nộp Vòng 1:** Dự định xuất **1 file Proposal song ngữ** hay **2 file tách riêng (`.docx` VI + `.docx` EN)** + kèm slide tóm tắt (`.pptx`)? *(Nhắc: lưu `.docx` chuẩn bằng Microsoft Word để tránh lỗi upload Portal).*
+- [ ] **Quyết định 1 — Tên sản phẩm (tránh nhầm với cổng học `binhdanhocvuso.gov.vn`):** Giữ **`BìnhDân-Gov`** *(ghi rõ tinh thần phổ cập dễ hiểu cho mọi tầng lớp)* hay đổi sang **`DânHiểu-Gov`** / **`GầnDân AI`** / **`MộtCửa-DễHiểu`**?
+- [ ] **Quyết định 2 — Phạm vi thủ tục mẫu trong MVP 4 ngày:** Chốt **2–3 bộ mẫu biểu thật** có sẵn form công khai trên DVCQG để điền từng ô & test reject *(đề xuất: Đăng ký hộ kinh doanh cá thể, Cấp đổi sổ đỏ/Đất đai sau sáp nhập, Trợ cấp người cao tuổi — đại diện đủ 3 nhóm đối tượng đa dạng)*.
+- [ ] **Quyết định 3 — Phạm vi API trong MVP 4 ngày:** Giữ **4 API REST lõi** (`SmartReader`, `SmartBot`, `SmartVoice`, `VNPT eKYC`) + `SmartUX` *(fallback CSS 2 chế độ *Fast Mode* / *Senior Voice-First Mode* nếu SDK chưa kịp cấu hình)*?
+- [ ] **Quyết định 4 — Định dạng nộp Vòng 1 trước 23:59 tối nay (26/12):** Xuất **1 file song ngữ** hay **2 file tách riêng (`.docx` VI + `.docx` EN)** + kèm slide tóm tắt (`.pptx`)? *(Lưu `.docx` chuẩn bằng Microsoft Word để tránh lỗi upload).*
